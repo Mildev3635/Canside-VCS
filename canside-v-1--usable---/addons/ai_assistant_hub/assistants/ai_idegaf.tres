@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AIAssistantResource" format=3 uid="uid://bpsbpg2me7377"]
+
+[ext_resource type="Resource" uid="uid://b0fti7g31ugs1" path="res://addons/ai_assistant_hub/llm_providers/gemini.tres" id="1_2rnn8"]
+[ext_resource type="Script" uid="uid://ce11qxcybpmx2" path="res://addons/ai_assistant_hub/quick_prompts/ai_quick_prompt_resource.gd" id="2_tyjoq"]
+[ext_resource type="Script" uid="uid://cts1ckyiewhrh" path="res://addons/ai_assistant_hub/assistants/ai_assistant_resource.gd" id="3_bjewf"]
+
+[resource]
+script = ExtResource("3_bjewf")
+type_name = "Idegaf"
+ai_model = "models/gemini-2.0-flash"
+llm_provider = ExtResource("1_2rnn8")
+ai_description = "Make a save stateand load system in a new scene"

@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bqf1ceh2bjyql"]
+
+[ext_resource type="Script" uid="uid://c1y3l5yahbaa4" path="res://Scripts/contact_menu.gd" id="1_4cssl"]
+[ext_resource type="Texture2D" uid="uid://eqlt8ft2sb4f" path="res://art/sprites/1769254131157.png" id="1_tgp06"]
+[ext_resource type="FontFile" uid="uid://cnctvug1mgav7" path="res://fonts/GrapeSoda.ttf" id="2_4cssl"]
+[ext_resource type="FontFile" uid="uid://dg4rreijf7vf7" path="res://fonts/gi_incognitoexpand.ttf" id="3_eyixv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xh65m"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhbf3"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f0fs4"]
+bg_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l114a"]
+bg_color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+
+[node name="Contact menu" type="Control" unique_id=1345015300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4cssl")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=849072555]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.9, 16.1)
+texture = ExtResource("1_tgp06")
+expand_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=421313600]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39600003
+anchor_top = 0.407
+anchor_right = 0.606
+anchor_bottom = 0.59300005
+offset_left = -2.1920166
+offset_top = 0.26400757
+offset_right = -0.11199951
+offset_bottom = -0.2640381
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Contact" type="Label" parent="VBoxContainer" unique_id=2049946741]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_4cssl")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_xh65m")
+text = "Contact us at: cansidedevteam@gmail.com"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=2076166551]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_eyixv")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_mhbf3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f0fs4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l114a")
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

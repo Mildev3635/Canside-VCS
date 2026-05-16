@@ -1,0 +1,139 @@
+[gd_scene load_steps=3 format=3 uid="uid://c76mpf14wi7yl"]
+
+[ext_resource type="Script" uid="uid://l3v0b37iqhh4" path="res://addons/province_map_builder/editor/cells/cells_generator.gd" id="1_xlsqi"]
+[ext_resource type="Script" uid="uid://ciracn35b1pt4" path="res://addons/province_map_builder/editor/province_map_display.gd" id="2_pc1hd"]
+
+[node name="CellsGenerator" type="Window" node_paths=PackedStringArray("display", "points_range", "relaxation_range", "seed_spinbox", "randomize_seed_button", "save_button", "generate_points_button", "generate_delaunay_button", "generate_voronoi_button", "redraw_button")]
+oversampling_override = 1.0
+title = "Cells Generator"
+initial_position = 2
+size = Vector2i(1000, 600)
+min_size = Vector2i(600, 400)
+script = ExtResource("1_xlsqi")
+display = NodePath("PanelContainer/HSplitContainer/ProvinceMapDisplay")
+points_range = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Points/SpinBox")
+relaxation_range = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Relaxation/SpinBox")
+seed_spinbox = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Seed/SpinBox")
+randomize_seed_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/SeedButton")
+save_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Button5")
+generate_points_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Button")
+generate_delaunay_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Button2")
+generate_voronoi_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Button3")
+redraw_button = NodePath("PanelContainer/HSplitContainer/SideButtons/VB/Button4")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HSplitContainer" type="HSplitContainer" parent="PanelContainer"]
+layout_mode = 2
+split_offset = 300
+
+[node name="SideButtons" type="PanelContainer" parent="PanelContainer/HSplitContainer"]
+layout_mode = 2
+
+[node name="VB" type="VBoxContainer" parent="PanelContainer/HSplitContainer/SideButtons"]
+layout_mode = 2
+
+[node name="Points" type="HSplitContainer" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+layout_mode = 2
+tooltip_text = "Number "
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HSplitContainer/SideButtons/VB/Points"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Points"
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/HSplitContainer/SideButtons/VB/Points"]
+layout_mode = 2
+size_flags_horizontal = 8
+max_value = 1000.0
+value = 500.0
+
+[node name="Relaxation" type="HSplitContainer" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+layout_mode = 2
+tooltip_text = "Uses Lloyds relaxation to spread the points more evenly"
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HSplitContainer/SideButtons/VB/Relaxation"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Relaxation"
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/HSplitContainer/SideButtons/VB/Relaxation"]
+layout_mode = 2
+size_flags_horizontal = 8
+max_value = 10.0
+value = 2.0
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Seed" type="HSplitContainer" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+layout_mode = 2
+tooltip_text = "Uses Lloyds relaxation to spread the points more evenly"
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Label" type="Label" parent="PanelContainer/HSplitContainer/SideButtons/VB/Seed"]
+custom_minimum_size = Vector2(99.08, 0)
+layout_mode = 2
+text = "Seed"
+
+[node name="SpinBox" type="SpinBox" parent="PanelContainer/HSplitContainer/SideButtons/VB/Seed"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 9.223372e+18
+
+[node name="SeedButton" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+layout_mode = 2
+text = "Randomize seed"
+
+[node name="Button" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+visible = false
+layout_mode = 2
+text = "Generate points"
+
+[node name="Button2" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+visible = false
+layout_mode = 2
+text = "Generate delauny"
+
+[node name="Button3" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+visible = false
+layout_mode = 2
+text = "Generate voronoi"
+
+[node name="Button4" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+visible = false
+layout_mode = 2
+text = "Redraw"
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="PanelContainer/HSplitContainer/SideButtons/VB"]
+layout_mode = 2
+text = "Save"
+
+[node name="ProvinceMapDisplay" type="Control" parent="PanelContainer/HSplitContainer"]
+layout_mode = 2
+script = ExtResource("2_pc1hd")
+show_map_shape = false
+show_voronoi = true
+metadata/_custom_type_script = "uid://ciracn35b1pt4"
+
+[node name="BottomButtons" type="HBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8

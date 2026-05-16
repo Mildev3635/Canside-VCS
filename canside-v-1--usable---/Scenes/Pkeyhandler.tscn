@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://doq7ogw645x7s"]
+
+[ext_resource type="Script" uid="uid://fe0mtofyimt1" path="res://Scripts/pkeyhandler.gd" id="1_7s4oc"]
+[ext_resource type="Script" uid="uid://ckwkvcvb8kc4j" path="res://pkeyhandler.gd" id="2_rv0fm"]
+
+[sub_resource type="Resource" id="Resource_5qs4v"]
+script = ExtResource("2_rv0fm")
+metadata/_custom_type_script = "uid://ckwkvcvb8kc4j"
+
+[node name="Pkeyhandler" type="Node" unique_id=1952953169]
+script = ExtResource("1_7s4oc")
+metadata/PKeyHandlerRes = SubResource("Resource_5qs4v")

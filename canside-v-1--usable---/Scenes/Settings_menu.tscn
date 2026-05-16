@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://w72l3wo014q4"]
+
+[ext_resource type="Script" uid="uid://b701e8uy7b1pv" path="res://Scripts/settings_menu.gd" id="1_6k7rd"]
+[ext_resource type="Texture2D" uid="uid://eqlt8ft2sb4f" path="res://assets/art/sprites/1769254131157.png" id="2_xh1ch"]
+[ext_resource type="FontFile" uid="uid://cnctvug1mgav7" path="res://fonts/GrapeSoda.ttf" id="3_3iwog"]
+[ext_resource type="FontFile" uid="uid://dg4rreijf7vf7" path="res://fonts/gi_incognitoexpand.ttf" id="4_jcxqm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_or600"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aibrn"]
+bg_color = Color(0.44953638, 0.44953632, 0.44953632, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ansi"]
+bg_color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iiabp"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfg81"]
+bg_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nogl7"]
+bg_color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+
+[node name="Control" type="Control" unique_id=95051036]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6k7rd")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1223007949]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.9, 16.1)
+texture = ExtResource("2_xh1ch")
+expand_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1519126132]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39600003
+anchor_top = 0.407
+anchor_right = 0.606
+anchor_bottom = 0.59300005
+offset_left = -2.1920166
+offset_top = 0.26400757
+offset_right = -0.11199951
+offset_bottom = -0.2640381
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Contact" type="Button" parent="VBoxContainer" unique_id=227977152]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_3iwog")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_or600")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aibrn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ansi")
+text = "Contact us"
+
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=222598434]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_3iwog")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_or600")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aibrn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ansi")
+text = "Credits"
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=748972754]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jcxqm")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_iiabp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bfg81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nogl7")
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/Contact" to="." method="_on_contact_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

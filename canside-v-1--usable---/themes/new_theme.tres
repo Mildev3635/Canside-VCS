@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://wx3bkxmd6tai"]
+
+[ext_resource type="FontFile" uid="uid://dexht0cgqccx6" path="res://fonts/Xolonium-Regular.otf" id="1_s1hyc"]
+
+[resource]
+default_font = ExtResource("1_s1hyc")

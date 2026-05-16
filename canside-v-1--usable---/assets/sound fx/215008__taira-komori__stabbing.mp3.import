@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://e2j3us5davsp"
+path="res://.godot/imported/215008__taira-komori__stabbing.mp3-fa9251545c714debf4ec3714b2d0474b.mp3str"
+
+[deps]
+
+source_file="res://assets/sound fx/215008__taira-komori__stabbing.mp3"
+dest_files=["res://.godot/imported/215008__taira-komori__stabbing.mp3-fa9251545c714debf4ec3714b2d0474b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

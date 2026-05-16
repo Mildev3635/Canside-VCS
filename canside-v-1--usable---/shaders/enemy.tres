@@ -1,0 +1,10 @@
+[gd_resource type="VisualShader" format=3 uid="uid://w1sdn1vyd0v5"]
+
+[sub_resource type="VisualShaderNodeBooleanParameter" id="VisualShaderNodeBooleanParameter_8egsn"]
+parameter_name = "dead"
+
+[resource]
+nodes/vertex/0/position = Vector2(420, 160)
+nodes/vertex/2/node = SubResource("VisualShaderNodeBooleanParameter_8egsn")
+nodes/vertex/2/position = Vector2(60, 420)
+nodes/vertex/connections = PackedInt32Array(2, 0, 0, 6)

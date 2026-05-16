@@ -1,0 +1,58 @@
+[gd_resource type="TileSet" load_steps=1 format=2]
+
+[ext_resource path="res://art/tilests/01.png" type="Texture2D" id=1]
+[ext_resource path="res://art/tilests/02.png" type="Texture2D" id=2]
+[ext_resource path="res://art/tilests/03.png" type="Texture2D" id=3]
+[ext_resource path="res://art/tilests/04.png" type="Texture2D" id=4]
+[ext_resource path="res://art/tilests/05.png" type="Texture2D" id=5]
+[ext_resource path="res://art/tilests/06.png" type="Texture2D" id=6]
+[ext_resource path="res://art/tilests/07.png" type="Texture2D" id=7]
+[ext_resource path="res://art/tilests/08.png" type="Texture2D" id=8]
+[ext_resource path="res://art/tilests/09.png" type="Texture2D" id=9]
+[ext_resource path="res://art/tilests/10.png" type="Texture2D" id=10]
+[ext_resource path="res://art/tilests/11.png" type="Texture2D" id=11]
+[ext_resource path="res://art/tilests/12.png" type="Texture2D" id=12]
+[ext_resource path="res://art/tilests/13.png" type="Texture2D" id=13]
+[ext_resource path="res://art/tilests/14.png" type="Texture2D" id=14]
+[ext_resource path="res://art/tilests/15.png" type="Texture2D" id=15]
+[ext_resource path="res://art/tilests/16.png" type="Texture2D" id=16]
+[ext_resource path="res://art/tilests/17.png" type="Texture2D" id=17]
+[ext_resource path="res://art/tilests/18.png" type="Texture2D" id=18]
+
+[resource]
+0/texture = ExtResource( 1 )
+0/region = Rect2(0,0,32,32)
+1/texture = ExtResource( 2 )
+1/region = Rect2(0,0,32,32)
+2/texture = ExtResource( 3 )
+2/region = Rect2(0,0,32,32)
+3/texture = ExtResource( 4 )
+3/region = Rect2(0,0,32,32)
+4/texture = ExtResource( 5 )
+4/region = Rect2(0,0,32,32)
+5/texture = ExtResource( 6 )
+5/region = Rect2(0,0,32,32)
+6/texture = ExtResource( 7 )
+6/region = Rect2(0,0,32,32)
+7/texture = ExtResource( 8 )
+7/region = Rect2(0,0,32,32)
+8/texture = ExtResource( 9 )
+8/region = Rect2(0,0,32,32)
+9/texture = ExtResource( 10 )
+9/region = Rect2(0,0,32,32)
+10/texture = ExtResource( 11 )
+10/region = Rect2(0,0,32,32)
+11/texture = ExtResource( 12 )
+11/region = Rect2(0,0,32,32)
+12/texture = ExtResource( 13 )
+12/region = Rect2(0,0,32,32)
+13/texture = ExtResource( 14 )
+13/region = Rect2(0,0,32,32)
+14/texture = ExtResource( 15 )
+14/region = Rect2(0,0,32,32)
+15/texture = ExtResource( 16 )
+15/region = Rect2(0,0,32,32)
+16/texture = ExtResource( 17 )
+16/region = Rect2(0,0,32,32)
+17/texture = ExtResource( 18 )
+17/region = Rect2(0,0,32,32)

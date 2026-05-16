@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cxkv4ltik850y"]
+
+[ext_resource type="Script" uid="uid://b06xxhme83r5r" path="res://Scripts/credits_menu.gd" id="1_xqd6p"]
+[ext_resource type="Texture2D" uid="uid://eqlt8ft2sb4f" path="res://assets/art/sprites/1769254131157.png" id="2_oouge"]
+[ext_resource type="FontFile" uid="uid://dg4rreijf7vf7" path="res://fonts/gi_incognitoexpand.ttf" id="3_5i1iq"]
+[ext_resource type="FontFile" uid="uid://bx5s48qkulfkw" path="res://fonts/gbb__.ttf" id="4_xuvmf"]
+[ext_resource type="FontFile" uid="uid://cqmilu0t2audf" path="res://fonts/gabs_pixel.ttf" id="5_b7tim"]
+[ext_resource type="FontFile" uid="uid://cgmg8v63xwoib" path="res://fonts/Gibberesque.ttf" id="6_emf1i"]
+[ext_resource type="FontFile" uid="uid://dexht0cgqccx6" path="res://fonts/Xolonium-Regular.otf" id="7_gaibv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iiabp"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bfg81"]
+bg_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nogl7"]
+bg_color = Color(0.7137255, 0.7137255, 0.7137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1mrn1"]
+bg_color = Color(0.46474063, 0.46474034, 0.4647404, 0.827451)
+
+[node name="Control" type="Control" unique_id=95051036]
+layout_mode = 3
+anchor_top = 0.012
+anchor_right = 1.0
+anchor_bottom = 1.0120001
+offset_top = 0.22399998
+offset_bottom = 0.22393799
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xqd6p")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1223007949]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.99700004
+anchor_bottom = 0.98200005
+offset_right = -1108.5441
+offset_bottom = -596.33606
+scale = Vector2(28.9, 16.1)
+texture = ExtResource("2_oouge")
+expand_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1519126132]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.772
+anchor_right = 0.61200005
+anchor_bottom = 0.82500005
+offset_left = -0.13424683
+offset_top = 0.17025757
+offset_right = -0.35827637
+offset_bottom = -0.17376709
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=748972754]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_5i1iq")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_iiabp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bfg81")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nogl7")
+text = "Back"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=14814592]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.178
+anchor_right = 0.851
+anchor_bottom = 0.772
+offset_left = -0.39022827
+offset_right = 0.31378174
+offset_bottom = 0.17025757
+theme_override_fonts/normal_font = ExtResource("4_xuvmf")
+theme_override_fonts/bold_font = ExtResource("5_b7tim")
+theme_override_fonts/italics_font = ExtResource("6_emf1i")
+theme_override_fonts/mono_font = ExtResource("7_gaibv")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_1mrn1")
+text = "SSSSSSSSSSSSSSSSSSSSSSSSEEEEEEEEEEEEEXXXXXXXXXXXXXX
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,36 @@
+[gd_resource type="InventoryDatabase" format=3 uid="uid://clrrwg453mceh"]
+
+[ext_resource type="Texture2D" uid="uid://dfkigkqut58kq" path="res://assets/Pixel Adventure 1/Free/Traps/Saw/Off.png" id="1_57ovj"]
+[ext_resource type="Texture2D" uid="uid://bw2olwcv382v5" path="res://assets/art/sprites/Weapons/Bone/Bone x10 blood.png" id="2_crnyb"]
+[ext_resource type="Texture2D" uid="uid://ckch7bcbqrj6t" path="res://assets/art/sprites/6895c77a91f68bd.png" id="3_crnyb"]
+
+[sub_resource type="ItemCategory" id="ItemCategory_n4rms"]
+id = "wpn1"
+name = "Weapon"
+color = Color(0.5228958, 0.2543488, 0.2543488, 1)
+icon = ExtResource("1_57ovj")
+item_properties = {
+"hp dealt": ""
+}
+item_dynamic_properties = Array[String](["hp dealt"])
+
+[sub_resource type="ItemDefinition" id="ItemDefinition_bx15h"]
+id = "bfrag1"
+max_stack = 1
+name = "Bone Fragment"
+icon = ExtResource("2_crnyb")
+properties = {
+"hp dealt": 0
+}
+dynamic_properties = Array[String](["hp dealt"])
+description = "fragment of bone that broke off. Does 10 hp damage"
+
+[sub_resource type="ItemDefinition" id="ItemDefinition_57ovj"]
+id = "cr1"
+name = "Chemo Ray level 1"
+icon = ExtResource("3_crnyb")
+description = "ray of chemotherapy. 7 hp damage"
+
+[resource]
+items = Array[ItemDefinition]([SubResource("ItemDefinition_bx15h"), SubResource("ItemDefinition_57ovj")])
+item_categories = Array[ItemCategory]([SubResource("ItemCategory_n4rms")])

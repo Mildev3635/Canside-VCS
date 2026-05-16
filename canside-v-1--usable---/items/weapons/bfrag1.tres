@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://wlf67jy1p476"]
+
+[ext_resource type="Script" uid="uid://bvcj6qvlqtjby" path="res://Scripts/item_data.gd" id="1_lyvso"]
+[ext_resource type="Texture2D" uid="uid://dn362d0bmuo4v" path="res://assets/art/sprites/Weapons/Bone/Bone x4 blood.png" id="1_vd0bk"]
+
+[resource]
+script = ExtResource("1_lyvso")
+item_name = "bfrag1"
+icon = ExtResource("1_vd0bk")
+item_type = "weapon"
+attack = 10
+price = 5
+metadata/_custom_type_script = "uid://bvcj6qvlqtjby"
