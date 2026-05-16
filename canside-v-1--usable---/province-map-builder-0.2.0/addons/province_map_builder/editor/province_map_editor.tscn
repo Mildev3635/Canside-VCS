@@ -1,0 +1,302 @@
+[gd_scene load_steps=10 format=3 uid="uid://boroe1avwn86g"]
+
+[ext_resource type="Script" uid="uid://bu0m2tfwp47t6" path="res://addons/province_map_builder/editor/province_map_editor.gd" id="1_xvho6"]
+[ext_resource type="Script" uid="uid://b4xphn1qj1oh4" path="res://addons/province_map_builder/editor/map_shape_editor.gd" id="2_8ak7e"]
+[ext_resource type="Script" uid="uid://bamgpj360lpqx" path="res://addons/province_map_builder/editor/polygon_display.gd" id="3_nn1fr"]
+[ext_resource type="Script" uid="uid://hf3v70ywqx78" path="res://addons/province_map_builder/editor/cells/cells_editor.gd" id="4_573d5"]
+[ext_resource type="PackedScene" uid="uid://c76mpf14wi7yl" path="res://addons/province_map_builder/editor/cells/cells_generator.tscn" id="5_06e5l"]
+[ext_resource type="Script" uid="uid://ciracn35b1pt4" path="res://addons/province_map_builder/editor/province_map_display.gd" id="5_esmn7"]
+[ext_resource type="Resource" uid="uid://brtiad5oqoheh" path="res://demo/many_islands_map.tres" id="7_odfrf"]
+[ext_resource type="Script" uid="uid://bh5t00jm8tbv3" path="res://addons/province_map_builder/editor/regions/regions_editor.gd" id="8_sruej"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sruej"]
+bg_color = Color(0.12225222, 0.12225225, 0.12225217, 1)
+
+[node name="ProvinceMapEditor" type="Control"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xvho6")
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="MapShape" type="Control" parent="TabContainer" node_paths=PackedStringArray("editor", "polygon_display", "notice_label")]
+layout_mode = 2
+script = ExtResource("2_8ak7e")
+editor = NodePath("../..")
+polygon_display = NodePath("PolygonDisplay")
+notice_label = NodePath("MapShapeLabel")
+metadata/_tab_index = 0
+
+[node name="MapShapeLabel" type="Label" parent="TabContainer/MapShape"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "No map shape defined
+Drag and drop an image here to define one"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PolygonDisplay" type="Control" parent="TabContainer/MapShape"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("3_nn1fr")
+metadata/_custom_type_script = "uid://bamgpj360lpqx"
+
+[node name="Cells" type="Control" parent="TabContainer" node_paths=PackedStringArray("editor", "display", "horizonal_points_spinbox", "vertical_points_spinbox", "generate_points_button", "popup_button")]
+visible = false
+layout_mode = 2
+script = ExtResource("4_573d5")
+editor = NodePath("../..")
+display = NodePath("HSplit/BG/ProvinceMapDisplay")
+horizonal_points_spinbox = NodePath("HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer/SpinBox")
+vertical_points_spinbox = NodePath("HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer2/SpinBox")
+generate_points_button = NodePath("HSplit/ScrollContainer/VBox/Points/VBox/GenerateButton")
+popup_button = NodePath("HSplit/ScrollContainer/VBox/PopupButton")
+cells_generator_scene = ExtResource("5_06e5l")
+metadata/_tab_index = 1
+
+[node name="HSplit" type="HSplitContainer" parent="TabContainer/Cells"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Cells/HSplit"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Cells/HSplit/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Points" type="FoldableContainer" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox"]
+visible = false
+layout_mode = 2
+title = "Points"
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points"]
+layout_mode = 2
+
+[node name="GenerateButton" type="Button" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox"]
+layout_mode = 2
+text = "Generate"
+
+[node name="HSplitContainer" type="HSplitContainer" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox"]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Horizontal"
+
+[node name="SpinBox" type="SpinBox" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+value = 10.0
+
+[node name="HSplitContainer2" type="HSplitContainer" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox"]
+layout_mode = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Label" type="Label" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vertical"
+
+[node name="SpinBox" type="SpinBox" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox/Points/VBox/HSplitContainer2"]
+layout_mode = 2
+size_flags_horizontal = 8
+value = 10.0
+
+[node name="PopupButton" type="Button" parent="TabContainer/Cells/HSplit/ScrollContainer/VBox"]
+layout_mode = 2
+text = "Open Generator"
+
+[node name="BG" type="ColorRect" parent="TabContainer/Cells/HSplit"]
+layout_mode = 2
+color = Color(0.09239706, 0.09239707, 0.09239703, 1)
+
+[node name="ProvinceMapDisplay" type="Control" parent="TabContainer/Cells/HSplit/BG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_esmn7")
+province_map = ExtResource("7_odfrf")
+show_map_shape = false
+show_points = false
+show_voronoi = true
+metadata/_custom_type_script = "uid://ciracn35b1pt4"
+
+[node name="Regions" type="Control" parent="TabContainer" node_paths=PackedStringArray("editor", "display", "create_mode_button", "select_mode_button", "edit_mode_button", "region_info_panel", "region_name_edit", "region_color_picker", "region_cell_count_label", "no_selection_notice", "create_mode_notice", "edit_mode_notice")]
+visible = false
+layout_mode = 2
+script = ExtResource("8_sruej")
+editor = NodePath("../..")
+display = NodePath("HSplit/BG/ProvinceMapDisplay")
+create_mode_button = NodePath("HSplit/BG/EditButtons/Button")
+select_mode_button = NodePath("HSplit/BG/EditButtons/Button2")
+edit_mode_button = NodePath("HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/EditButton")
+region_info_panel = NodePath("HSplit/ScrollContainer/VBox/RegionInfo")
+region_name_edit = NodePath("HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer/LineEdit")
+region_color_picker = NodePath("HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer2/ColorPickerButton")
+region_cell_count_label = NodePath("HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/Label2")
+no_selection_notice = NodePath("HSplit/ScrollContainer/VBox/NoSelectionNoticeLabel")
+create_mode_notice = NodePath("HSplit/ScrollContainer/VBox/CreateNoticeLabel")
+edit_mode_notice = NodePath("HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/EditInstructionsLabel")
+metadata/_tab_index = 2
+
+[node name="HSplit" type="HSplitContainer" parent="TabContainer/Regions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="TabContainer/Regions/HSplit"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="TabContainer/Regions/HSplit/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CreateRegionButton" type="Button" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox"]
+visible = false
+layout_mode = 2
+disabled = true
+text = "No cells selected"
+
+[node name="RegionInfo" type="PanelContainer" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox"]
+visible = false
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Name "
+
+[node name="LineEdit" type="LineEdit" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Color "
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(1, 1, 1, 1)
+
+[node name="Label2" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer"]
+layout_mode = 2
+
+[node name="EditButton" type="Button" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Edit Cells"
+
+[node name="EditInstructionsLabel" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox/RegionInfo/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Left click a cell to add it
+Right click a cell to remove it"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoSelectionNoticeLabel" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sruej")
+text = "Select a region  to edit it"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreateNoticeLabel" type="Label" parent="TabContainer/Regions/HSplit/ScrollContainer/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_sruej")
+text = "Click a cell to create a new region"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BG" type="ColorRect" parent="TabContainer/Regions/HSplit"]
+layout_mode = 2
+color = Color(0.09239706, 0.09239707, 0.09239703, 1)
+
+[node name="ProvinceMapDisplay" type="Control" parent="TabContainer/Regions/HSplit/BG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_esmn7")
+province_map = ExtResource("7_odfrf")
+show_map_shape = false
+show_points = false
+show_voronoi = true
+voronoi_outline_color = Color(0, 0, 0, 1)
+voronoi_random_colors = false
+show_regions = true
+selection_enabled = true
+metadata/_custom_type_script = "uid://ciracn35b1pt4"
+
+[node name="EditButtons" type="HBoxContainer" parent="TabContainer/Regions/HSplit/BG"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="TabContainer/Regions/HSplit/BG/EditButtons"]
+layout_mode = 2
+text = "Create"
+
+[node name="Button2" type="Button" parent="TabContainer/Regions/HSplit/BG/EditButtons"]
+layout_mode = 2
+text = "Select"

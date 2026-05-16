@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxayvag88gobg"]
+
+[ext_resource type="Texture2D" uid="uid://dkbpcm6xn06hx" path="res://weapons_.png" id="1_11mhd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gneq"]
+atlas = ExtResource("1_11mhd")
+region = Rect2(2, 98, 8, 20)
+
+[node name="Sprite2D" type="Sprite2D"]
+texture_filter = 1
+texture = SubResource("AtlasTexture_7gneq")

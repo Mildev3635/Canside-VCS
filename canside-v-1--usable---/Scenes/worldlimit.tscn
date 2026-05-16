@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://degdagsa4l353"]
+
+[ext_resource type="Script" uid="uid://cwkodpuqkj471" path="res://Scripts/worldlimit.gd" id="1_vvr3w"]
+[ext_resource type="Texture2D" uid="uid://cs4mihutoclhj" path="res://icon.svg" id="2_klf2t"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dashy"]
+distance = -832.0
+
+[node name="worldlimit" type="Area2D" unique_id=90170456]
+modulate = Color(1, 0.32941177, 1, 1)
+collision_mask = 8
+script = ExtResource("1_vvr3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=398697914]
+position = Vector2(560, 400)
+shape = SubResource("WorldBoundaryShape2D_dashy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=260048631]
+visible = false
+position = Vector2(1088, 576)
+texture = ExtResource("2_klf2t")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

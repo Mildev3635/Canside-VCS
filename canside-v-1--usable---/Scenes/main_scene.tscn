@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://da6kcikbkub7u"]
+
+[ext_resource type="Script" uid="uid://cc6m4swp14mwk" path="res://Scripts/main_scene.gd" id="1_gnsmo"]
+[ext_resource type="Script" uid="uid://8obr64li3wmb" path="res://Scripts/node_2d.gd" id="1_lhp3t"]
+[ext_resource type="Texture2D" uid="uid://jds2u6wma77n" path="res://assets/art/sprites/city.png" id="3_gnsmo"]
+[ext_resource type="Script" uid="uid://c73g8qvfapseu" path="res://Scripts/background.gd" id="3_psl12"]
+[ext_resource type="TileSet" uid="uid://c0ouj2k2u4eq4" path="res://tres files/own.tres" id="4_2ebs2"]
+[ext_resource type="PackedScene" uid="uid://ddlts2l41vpth" path="res://Scenes/tile_map_2.tscn" id="5_ioaeq"]
+[ext_resource type="PackedScene" uid="uid://d3d8i12y4ly74" path="res://Scenes/tile_map.tscn" id="6_7ewk0"]
+[ext_resource type="PackedScene" uid="uid://cxmiitnssr6o3" path="res://Scenes/on_screen_controls.tscn" id="7_drdnd"]
+[ext_resource type="PackedScene" uid="uid://dxyds2r86ur6h" path="res://Scenes/portal.tscn" id="8_7ewk0"]
+[ext_resource type="PackedScene" uid="uid://76laxpeais0u" path="res://Scenes/controls_and_labels.tscn" id="9_ioaeq"]
+[ext_resource type="PackedScene" uid="uid://degdagsa4l353" path="res://Scenes/worldlimit.tscn" id="9_lhp3t"]
+[ext_resource type="Script" uid="uid://e2i3j5sfudvy" path="res://Scripts/animated_sprite_2d.gd" id="10_lhp3t"]
+[ext_resource type="PackedScene" uid="uid://ca6nhvr4154a6" path="res://Scenes/dave.tscn" id="12_lhp3t"]
+[ext_resource type="Script" uid="uid://dr6n5oej666d2" path="res://Scripts/anim_character_body_2d.gd" id="14_gnsmo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rj586"]
+size = Vector2(237, 703)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhp3t"]
+region = Rect2(0, 0, 480, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnsmo"]
+region = Rect2(480, 0, 480, 960)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_671wp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhp3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnsmo")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mo76n"]
+size = Vector2(42.890694, 297.84845)
+
+[node name="Scene" type="Node2D" unique_id=499692757]
+script = ExtResource("1_gnsmo")
+
+[node name="Environment" type="Node2D" parent="." unique_id=1724769010]
+z_index = -29
+script = ExtResource("1_lhp3t")
+
+[node name="Background" type="Sprite2D" parent="Environment" unique_id=220026216]
+visibility_layer = 513
+z_index = -3
+position = Vector2(576.00006, 344)
+scale = Vector2(0.9518915, 0.6231653)
+texture = ExtResource("3_gnsmo")
+script = ExtResource("3_psl12")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment" unique_id=205797443]
+position = Vector2(1, 2)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Environment/StaticBody2D" unique_id=1979719661]
+position = Vector2(-36, 318)
+shape = SubResource("RectangleShape2D_rj586")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Environment" unique_id=274552162]
+tile_set = ExtResource("4_2ebs2")
+collision_visibility_mode = 1
+
+[node name="TileMap2" parent="Environment/TileMapLayer" unique_id=700224076 instance=ExtResource("5_ioaeq")]
+
+[node name="TileMap" parent="Environment/TileMapLayer" unique_id=1883195017 instance=ExtResource("6_7ewk0")]
+
+[node name="worldlimit" parent="Environment" unique_id=90170456 instance=ExtResource("9_lhp3t")]
+
+[node name="portal1" parent="Environment" unique_id=404917721 instance=ExtResource("8_7ewk0")]
+
+[node name="on screen controls" parent="." unique_id=1578401238 instance=ExtResource("7_drdnd")]
+visible = false
+
+[node name="front_move3" parent="on screen controls/controls" parent_id_path=PackedInt32Array(1578401238, 1337225138) index="1" unique_id=314288727]
+position = Vector2(1034.1917, 544.83923)
+
+[node name="jump2" parent="on screen controls/controls" parent_id_path=PackedInt32Array(1578401238, 1337225138) index="2" unique_id=70838995]
+position = Vector2(938.1917, 520.83923)
+
+[node name="controls and labels" parent="." unique_id=1106306599 instance=ExtResource("9_ioaeq")]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2131895413]
+visible = false
+script = ExtResource("14_gnsmo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=886464107]
+position = Vector2(308.63638, 605.2727)
+scale = Vector2(0.080681846, 0.08901516)
+sprite_frames = SubResource("SpriteFrames_671wp")
+animation = &"walking"
+script = ExtResource("10_lhp3t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1695547612]
+show_behind_parent = true
+position = Vector2(312, 600)
+scale = Vector2(0.68579566, 0.27594703)
+shape = SubResource("RectangleShape2D_mo76n")
+
+[node name="Dave" parent="." unique_id=1493722853 instance=ExtResource("12_lhp3t")]
+
+[editable path="on screen controls"]
+[editable path="on screen controls/controls"]

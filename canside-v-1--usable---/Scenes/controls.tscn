@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dqt7bey5q0v53"]
+
+[ext_resource type="Texture2D" uid="uid://b6xlnuvby72hp" path="res://assets/Pixel Adventure 1/Free/Menu/Buttons/Back.png" id="1_8qavf"]
+
+[node name="controls" type="Node2D" unique_id=1337225138]
+
+[node name="back_move2" type="TouchScreenButton" parent="." unique_id=1247729990]
+position = Vector2(-48, 552)
+scale = Vector2(7.2, 6.2)
+texture_normal = ExtResource("1_8qavf")
+action = "ui_left"
+visibility_mode = 1
+
+[node name="front_move3" type="TouchScreenButton" parent="." unique_id=314288727]
+position = Vector2(1232, 544.00006)
+rotation = 3.137701
+scale = Vector2(7.206, -6.2)
+texture_normal = ExtResource("1_8qavf")
+action = "ui_right"
+visibility_mode = 1
+
+[node name="jump2" type="TouchScreenButton" parent="." unique_id=70838995]
+position = Vector2(1136, 520.00006)
+rotation = -1.565848
+scale = Vector2(-7.9999995, -10.599999)
+texture_normal = ExtResource("1_8qavf")
+action = "ui_accept"
+visibility_mode = 1

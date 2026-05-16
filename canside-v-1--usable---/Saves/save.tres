@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SaveSlot" format=3 uid="uid://s6fhc4dcq8y6"]
+
+[ext_resource type="Script" uid="uid://cwvr8v4bundip" path="res://addons/savestate/save_slot.gd" id="1_kffda"]
+
+[resource]
+script = ExtResource("1_kffda")
+data_buffer = null
+metadata/_custom_type_script = "uid://cwvr8v4bundip"

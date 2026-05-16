@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://76vjhe7jci2m"]
+
+[ext_resource type="PackedScene" uid="uid://bjafkld8crrgf" path="res://Scenes/templates/enemy_default.tscn" id="1_meipg"]
+
+[node name="Enemy" type="Node2D" unique_id=504267380]
+
+[node name="Enemy_default" parent="." unique_id=1029131106 instance=ExtResource("1_meipg")]

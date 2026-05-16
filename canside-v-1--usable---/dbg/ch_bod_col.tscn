@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ba222sqevrefa"]
+
+[ext_resource type="Script" uid="uid://c0fhwskqj1ijp" path="res://Scripts/ch_bod_col.gd" id="1_u1bwb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1bwb"]
+
+[node name="ch_bod_col" type="CharacterBody2D" unique_id=1975619308 node_paths=PackedStringArray("jump_collision", "normal_collision")]
+script = ExtResource("1_u1bwb")
+jump_collision = NodePath("CollisionShape2D")
+normal_collision = NodePath("CollisionShape2D")
+metadata/_custom_type_script = "uid://c0fhwskqj1ijp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1223213713]
+shape = SubResource("RectangleShape2D_u1bwb")

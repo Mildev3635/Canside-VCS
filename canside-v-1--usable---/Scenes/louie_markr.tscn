@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cfwpbndd8an6b"]
+
+[ext_resource type="Script" uid="uid://c65rw4tc68mhh" path="res://Scripts/louie_marker.gd" id="1_mb1xf"]
+[ext_resource type="Texture2D" uid="uid://dk717nk24gaad" path="res://assets/art/sprites/marker_louie_x4.png" id="2_1dsg2"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_x8awl"]
+
+[node name="Louie_marker" type="CharacterBody2D" unique_id=451943085]
+script = ExtResource("1_mb1xf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=211284268]
+visible = false
+shape = SubResource("SegmentShape2D_x8awl")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1028612557]
+scale = Vector2(0.6953125, 0.6953125)
+texture = ExtResource("2_1dsg2")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cxmiitnssr6o3"]
+
+[ext_resource type="PackedScene" uid="uid://dqt7bey5q0v53" path="res://Scenes/controls.tscn" id="1_8h2mm"]
+
+[node name="on screen controls" type="CanvasLayer" unique_id=1578401238]
+
+[node name="controls" parent="." unique_id=1337225138 instance=ExtResource("1_8h2mm")]

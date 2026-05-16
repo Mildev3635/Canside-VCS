@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Key_Holder" format=3 uid="uid://bkx3h8vngw2f4"]
+
+[ext_resource type="Script" uid="uid://boce2cevvue5v" path="res://Scripts/key_holder.gd" id="1_82g1t"]
+
+[resource]
+script = ExtResource("1_82g1t")
+metadata/_custom_type_script = "uid://boce2cevvue5v"

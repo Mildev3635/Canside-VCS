@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dmmbp3rerr7y4"]
+
+[ext_resource type="Script" uid="uid://8obr64li3wmb" path="res://Scripts/node_2d.gd" id="1_epypp"]
+[ext_resource type="Texture2D" uid="uid://byf01qfgqq5ha" path="res://art/sprites/1769250459655.png" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://eqlt8ft2sb4f" path="res://art/sprites/1769254131157.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://csg6k1qbxudx1" path="res://Scripts/character_body_2d.gd" id="2_0hol4"]
+[ext_resource type="Script" uid="uid://c73g8qvfapseu" path="res://Scripts/background.gd" id="5_q6r6c"]
+[ext_resource type="Script" uid="uid://bh4m54oayb7qe" path="res://Scripts/placeholder_code.gd" id="6_kdubu"]
+[ext_resource type="TileSet" uid="uid://c0ouj2k2u4eq4" path="res://tres files/own.tres" id="7_4d7sh"]
+[ext_resource type="TileSet" uid="uid://dww08dy7ayjpk" path="res://art/tilesets/new_tile_set.tres" id="7_rj586"]
+[ext_resource type="Script" uid="uid://mpgj08sjng35" path="res://Scripts/tile_map.gd" id="8_rj586"]
+[ext_resource type="Script" uid="uid://tyg3iyo8woyw" path="res://Scripts/canvas_layer.gd" id="10_hqns4"]
+[ext_resource type="FontFile" uid="uid://inpr1nvngbsf" path="res://art/fonts/xolonium/Xolonium-Regular.otf" id="10_ir8iy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(24, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdubu"]
+size = Vector2(1206, 32.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d21ai"]
+size = Vector2(1219, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rj586"]
+size = Vector2(237, 703)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqns4"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0ka3"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Main" type="Node2D" unique_id=1724769010]
+script = ExtResource("1_epypp")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=804937965]
+top_level = true
+position = Vector2(112, 376)
+script = ExtResource("2_0hol4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2022839325]
+position = Vector2(4, 216)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1326987266]
+position = Vector2(2.5153751, 211.96925)
+scale = Vector2(0.07239952, 0.07239952)
+texture = ExtResource("1_wtcfe")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=154274700]
+position = Vector2(380, -45)
+scale = Vector2(0.6, 0.5)
+limit_left = -10000249
+limit_top = 8
+limit_right = 9999751
+limit_bottom = 10000698
+
+[node name="Background" type="Sprite2D" parent="." unique_id=220026216]
+visibility_layer = 513
+position = Vector2(574, 379.11557)
+scale = Vector2(0.9518915, 0.6231653)
+texture = ExtResource("2_0e48y")
+script = ExtResource("5_q6r6c")
+
+[node name="placeholder_code" type="CollisionShape2D" parent="." unique_id=1499053879]
+script = ExtResource("6_kdubu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=205797443]
+position = Vector2(1, 2)
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=1550980983]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1819693226]
+visible = false
+position = Vector2(591, 654)
+shape = SubResource("RectangleShape2D_kdubu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=569095375]
+position = Vector2(584.5, -21)
+shape = SubResource("RectangleShape2D_d21ai")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1979719661]
+position = Vector2(-36, 318)
+shape = SubResource("RectangleShape2D_rj586")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1905192277]
+position = Vector2(1050.5, 302.5)
+shape = SubResource("RectangleShape2D_rj586")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=274552162]
+tile_set = ExtResource("7_4d7sh")
+collision_visibility_mode = 1
+
+[node name="TileMap2" type="TileMap" parent="TileMapLayer" unique_id=354086479]
+tile_set = ExtResource("7_4d7sh")
+rendering_quadrant_size = 19
+collision_visibility_mode = 1
+format = 2
+
+[node name="TileMap" type="TileMap" parent="TileMapLayer" unique_id=950791384]
+tile_set = ExtResource("7_rj586")
+format = 2
+layer_0/tile_data = PackedInt32Array(2686975, 65579, 1610612743, 2621440, 65579, 1610612743, 2621441, 65579, 1610612743, 2621442, 65579, 1610612743, 2621443, 65579, 1610612743, 2621444, 65579, 1610612743, 2621445, 65579, 1610612743, 2621446, 65579, 1610612743, 2621447, 65579, 1610612743, 2621448, 65579, 1610612743, 2621449, 65579, 1610612743, 2621450, 65579, 1610612743, 2621451, 65579, 1610612743, 2621452, 65579, 1610612743, 2621453, 65579, 1610612743, 2621454, 65579, 1610612743, 2621455, 65579, 1610612743, 2621456, 65579, 1610612743, 2621457, 65579, 1610612743, 2621458, 65579, 1610612743, 2621459, 65579, 1610612743, 2621460, 65579, 1610612743, 2621461, 65579, 1610612743, 2621462, 65579, 1610612743, 2621463, 65579, 1610612743, 2621464, 65579, 1610612743, 2621465, 65579, 1610612743, 2621466, 65579, 1610612743, 2621467, 65579, 1610612743, 2621468, 65579, 1610612743, 2621469, 65579, 1610612743, 2621470, 65579, 1610612743, 2621471, 65579, 1610612743, 2621472, 65579, 1610612743, 2621473, 65579, 1610612743, 2621474, 65579, 1610612743, 2621475, 65579, 1610612743, 2621476, 65579, 1610612743, 2621477, 65579, 1610612743, 2621478, 65579, 1610612743, 2621479, 65579, 1610612743, 2621480, 65579, 1610612743, 2621481, 65579, 1610612743, 2621482, 65579, 1610612743, 2621483, 65579, 1610612743, 2621484, 65579, 1610612743, 2621485, 65579, 1610612743, 2621486, 65579, 1610612743, 2621487, 65579, 1610612743, 2621488, 65579, 1610612743, 2621489, 65579, 1610612743, 2621490, 65579, 1610612743, 2621491, 65579, 1610612743, 2621492, 65579, 1610612743, 2621493, 65579, 1610612743, 2621494, 65579, 1610612743, 2621495, 65579, 1610612743, 2621496, 65579, 1610612743, 2621497, 65579, 1610612743, 2621498, 65579, 1610612743, 2621499, 65579, 1610612743, 2621500, 65579, 1610612743, 2621501, 65579, 1610612743, 2621502, 65579, 1610612743, 2621503, 65579, 1610612743, 2621504, 65579, 1610612743, 2621505, 65579, 1610612743, 2621506, 65579, 1610612743, 2621507, 65579, 1610612743, 2621508, 65579, 1610612743, 2621509, 65579, 1610612743, 2621510, 65579, 1610612743, 2621511, 65579, 1610612743, 2621512, 65579, 1610612743)
+script = ExtResource("8_rj586")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1607394195]
+script = ExtResource("10_hqns4")
+
+[node name="Health_Label" type="Label" parent="CanvasLayer" unique_id=24006513]
+offset_left = 794.0
+offset_top = 104.0
+offset_right = 896.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_ir8iy")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_hqns4")
+text = "100"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1873908186]
+anchors_preset = -1
+anchor_right = 0.035
+offset_left = 688.0
+offset_top = 104.0
+offset_right = 759.68
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_ir8iy")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_x0ka3")
+text = "HP:"
+horizontal_alignment = 1
